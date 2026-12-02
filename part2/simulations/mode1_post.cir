@@ -1,0 +1,80 @@
+SIMD mode 1 post-layout delay
+.include "../../technology/TSMC_180nm.txt"
+.include "../layout/simd8.sp"
+.temp 27
+.options reltol=.001
+VVDD vdd 0 1.8
+.subckt INV_LOAD a y vdd vss
+MP y a vdd vdd CMOSP W=1.8u L=.18u
+MN y a vss vss CMOSN W=.9u L=.18u
+.ends INV_LOAD
+
+V_a0 a0 0 1.8
+V_b0 b0 0 0
+V_a1 a1 0 1.8
+V_b1 b1 0 0
+V_a2 a2 0 1.8
+V_b2 b2 0 0
+V_a3 a3 0 1.8
+V_b3 b3 0 0
+V_a4 a4 0 1.8
+V_b4 b4 0 0
+V_a5 a5 0 1.8
+V_b5 b5 0 0
+V_a6 a6 0 1.8
+V_b6 b6 0 0
+V_a7 a7 0 1.8
+V_b7 b7 0 0
+VC0 c0 0 PULSE(0 1.8 5n 20p 20p 4.98n 10n)
+VMODE simd_mode 0 1.8
+XDUT a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 a7 b7 c0 simd_mode s0 s1 s2 s3 s4 s5 s6 s7 c4_lower c8 vdd 0 simd8
+XL0 s0 load0 vdd 0 INV_LOAD
+XL1 s1 load1 vdd 0 INV_LOAD
+XL2 s2 load2 vdd 0 INV_LOAD
+XL3 s3 load3 vdd 0 INV_LOAD
+XL4 s4 load4 vdd 0 INV_LOAD
+XL5 s5 load5 vdd 0 INV_LOAD
+XL6 s6 load6 vdd 0 INV_LOAD
+XL7 s7 load7 vdd 0 INV_LOAD
+XL8 c4_lower load8 vdd 0 INV_LOAD
+XL9 c8 load9 vdd 0 INV_LOAD
+.save v(c0) v(c4_lower) v(c8) v(s0) v(s1) v(s2) v(s3) v(s7)
+.options measdgt=15
+.control
+set noaskquit
+set numdgt=15
+set curplottitle= Shreyaas-Sarkar-2025112020-Q4a-mode1-Part-II
+tran 2p 30n
+plot v(c0) v(s2) v(s3) v(s7) v(c8) xlimit 14.9n 16n
+meas tran d_s0_rise trig v(c0) val=.9 fall=2 targ v(s0) val=.9 rise=2
+set numdgt=15
+print d_s0_rise
+meas tran d_s0_fall trig v(c0) val=.9 rise=2 targ v(s0) val=.9 fall=2
+set numdgt=15
+print d_s0_fall
+meas tran d_s1_rise trig v(c0) val=.9 fall=2 targ v(s1) val=.9 rise=2
+set numdgt=15
+print d_s1_rise
+meas tran d_s1_fall trig v(c0) val=.9 rise=2 targ v(s1) val=.9 fall=2
+set numdgt=15
+print d_s1_fall
+meas tran d_s2_rise trig v(c0) val=.9 fall=2 targ v(s2) val=.9 rise=2
+set numdgt=15
+print d_s2_rise
+meas tran d_s2_fall trig v(c0) val=.9 rise=2 targ v(s2) val=.9 fall=2
+set numdgt=15
+print d_s2_fall
+meas tran d_s3_rise trig v(c0) val=.9 fall=2 targ v(s3) val=.9 rise=2
+set numdgt=15
+print d_s3_rise
+meas tran d_s3_fall trig v(c0) val=.9 rise=2 targ v(s3) val=.9 fall=2
+set numdgt=15
+print d_s3_fall
+meas tran d_c4_lower_rise trig v(c0) val=.9 rise=2 targ v(c4_lower) val=.9 rise=2
+set numdgt=15
+print d_c4_lower_rise
+meas tran d_c4_lower_fall trig v(c0) val=.9 fall=2 targ v(c4_lower) val=.9 fall=2
+set numdgt=15
+print d_c4_lower_fall
+.endc
+.end

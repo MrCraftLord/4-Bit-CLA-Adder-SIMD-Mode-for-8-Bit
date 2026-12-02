@@ -1,0 +1,59 @@
+Post-layout block checks
+.include "../../technology/TSMC_180nm.txt"
+.include "../layout/cells.sp"
+.temp 27
+.options reltol=.001
+VVDD vdd 0 1.8
+VCODE code 0 0
+Ba a 0 V=1.8*(floor(v(code)/1)-2*floor(v(code)/2))
+Bab a_b 0 V=1.8*(1-(floor(v(code)/1)-2*floor(v(code)/2)))
+Bb b 0 V=1.8*(floor(v(code)/2)-2*floor(v(code)/4))
+Bbb b_b 0 V=1.8*(1-(floor(v(code)/2)-2*floor(v(code)/4)))
+Bc c 0 V=1.8*(floor(v(code)/4)-2*floor(v(code)/8))
+Bcb c_b 0 V=1.8*(1-(floor(v(code)/4)-2*floor(v(code)/8)))
+Xinv vdd 0 a inv_y inv
+MP_inv_y load_inv_y inv_y vdd vdd CMOSP W=1.8u L=.18u
+MN_inv_y load_inv_y inv_y 0 0 CMOSN W=.9u L=.18u
+Xinv_strong vdd 0 a inv_strong_y inv_strong
+MP_inv_strong_y load_inv_strong_y inv_strong_y vdd vdd CMOSP W=1.8u L=.18u
+MN_inv_strong_y load_inv_strong_y inv_strong_y 0 0 CMOSN W=.9u L=.18u
+Xnand2 vdd 0 a b nand2_y nand2
+MP_nand2_y load_nand2_y nand2_y vdd vdd CMOSP W=1.8u L=.18u
+MN_nand2_y load_nand2_y nand2_y 0 0 CMOSN W=.9u L=.18u
+Xnor2 vdd 0 a b nor2_y nor2
+MP_nor2_y load_nor2_y nor2_y vdd vdd CMOSP W=1.8u L=.18u
+MN_nor2_y load_nor2_y nor2_y 0 0 CMOSN W=.9u L=.18u
+Xaoi vdd 0 aoi_y b c a aoi
+MP_aoi_y load_aoi_y aoi_y vdd vdd CMOSP W=1.8u L=.18u
+MN_aoi_y load_aoi_y aoi_y 0 0 CMOSN W=.9u L=.18u
+Xaoi_large vdd 0 aoi_large_y b c a aoi_large
+MP_aoi_large_y load_aoi_large_y aoi_large_y vdd vdd CMOSP W=1.8u L=.18u
+MN_aoi_large_y load_aoi_large_y aoi_large_y 0 0 CMOSN W=.9u L=.18u
+Xoai vdd 0 oai_y b c a oai
+MP_oai_y load_oai_y oai_y vdd vdd CMOSP W=1.8u L=.18u
+MN_oai_y load_oai_y oai_y 0 0 CMOSN W=.9u L=.18u
+Xcarry vdd 0 a b c carry_c1_b carry
+MP_carry_c1_b load_carry_c1_b carry_c1_b vdd vdd CMOSP W=1.8u L=.18u
+MN_carry_c1_b load_carry_c1_b carry_c1_b 0 0 CMOSN W=.9u L=.18u
+Xxor vdd 0 a a_b b b_b xor_p xor_pb xor
+MP_xor_p load_xor_p xor_p vdd vdd CMOSP W=1.8u L=.18u
+MN_xor_p load_xor_p xor_p 0 0 CMOSN W=.9u L=.18u
+MP_xor_pb load_xor_pb xor_pb vdd vdd CMOSP W=1.8u L=.18u
+MN_xor_pb load_xor_pb xor_pb 0 0 CMOSN W=.9u L=.18u
+Xsum_xor vdd 0 sum_xor_s a a_b b b_b sum_xor
+MP_sum_xor_s load_sum_xor_s sum_xor_s vdd vdd CMOSP W=1.8u L=.18u
+MN_sum_xor_s load_sum_xor_s sum_xor_s 0 0 CMOSN W=.9u L=.18u
+Xsum_select vdd 0 a b c c_b sum_select_y sum_select
+MP_sum_select_y load_sum_select_y sum_select_y vdd vdd CMOSP W=1.8u L=.18u
+MN_sum_select_y load_sum_select_y sum_select_y 0 0 CMOSN W=.9u L=.18u
+Xcarry_gate a b carry_gate_c_out vdd 0 carry_gate
+MP_carry_gate_c_out load_carry_gate_c_out carry_gate_c_out vdd vdd CMOSP W=1.8u L=.18u
+MN_carry_gate_c_out load_carry_gate_c_out carry_gate_c_out 0 0 CMOSN W=.9u L=.18u
+.save v(inv_y) v(inv_strong_y) v(nand2_y) v(nor2_y) v(aoi_y) v(aoi_large_y) v(oai_y) v(carry_c1_b) v(xor_p) v(xor_pb) v(sum_xor_s) v(sum_select_y) v(carry_gate_c_out)
+.control
+set noaskquit
+set curplottitle= Shreyaas-Sarkar-2025112020-Q3-Part-I-post
+dc VCODE 0 7 1
+plot v(inv_y) v(inv_strong_y) v(nand2_y) v(nor2_y) v(aoi_y) v(aoi_large_y) v(oai_y) v(carry_c1_b) v(xor_p) v(xor_pb) v(sum_xor_s) v(sum_select_y) v(carry_gate_c_out)
+.endc
+.end

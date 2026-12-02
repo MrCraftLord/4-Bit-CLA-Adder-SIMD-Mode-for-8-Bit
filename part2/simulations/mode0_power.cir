@@ -1,0 +1,84 @@
+SIMD mode 0 power
+.include "../../technology/TSMC_180nm.txt"
+.include "../layout/simd8.sp"
+.temp 27
+.options reltol=.001
+VVDD vdd 0 1.8
+.subckt INV_LOAD a y vdd vss
+MP y a vdd vdd CMOSP W=1.8u L=.18u
+MN y a vss vss CMOSN W=.9u L=.18u
+.ends INV_LOAD
+
+V_a0 a0 0 1.8
+V_b0 b0 0 0
+V_a1 a1 0 1.8
+V_b1 b1 0 0
+V_a2 a2 0 1.8
+V_b2 b2 0 0
+V_a3 a3 0 1.8
+V_b3 b3 0 0
+V_a4 a4 0 1.8
+V_b4 b4 0 0
+V_a5 a5 0 1.8
+V_b5 b5 0 0
+V_a6 a6 0 1.8
+V_b6 b6 0 0
+V_a7 a7 0 1.8
+V_b7 b7 0 0
+VC0 c0 0 PULSE(0 1.8 2.55n 20p 20p 1n 2.04n)
+VMODE simd_mode 0 0.0
+XDUT a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 a7 b7 c0 simd_mode s0 s1 s2 s3 s4 s5 s6 s7 c4_lower c8 vdd 0 simd8
+XL0 s0 load0 vdd 0 INV_LOAD
+XL1 s1 load1 vdd 0 INV_LOAD
+XL2 s2 load2 vdd 0 INV_LOAD
+XL3 s3 load3 vdd 0 INV_LOAD
+XL4 s4 load4 vdd 0 INV_LOAD
+XL5 s5 load5 vdd 0 INV_LOAD
+XL6 s6 load6 vdd 0 INV_LOAD
+XL7 s7 load7 vdd 0 INV_LOAD
+XL8 c4_lower load8 vdd 0 INV_LOAD
+XL9 c8 load9 vdd 0 INV_LOAD
+.save i(VVDD) v(s0) v(s1) v(s2) v(s3) v(s4) v(s5) v(s6) v(s7) v(c0) v(c4_lower) v(c8)
+.options measdgt=15
+.control
+set noaskquit
+set numdgt=15
+set curplottitle= Shreyaas-Sarkar-2025112020-Q4b-mode0-Part-II
+tran 5p 14.79n
+let supply_ma = -i(VVDD)*1000
+plot supply_ma
+let power_start = 4.58e-09
+let power_stop = 1.478e-08
+let supply_i = i(VVDD)
+let supply_t = time
+let supply_charge = 0
+let power_k = 1
+let power_n = length(supply_t)
+while power_k < power_n
+  let t_left = supply_t[power_k-1]
+  let t_right = supply_t[power_k]
+  if t_right > power_start
+    if t_left < power_stop
+      let t_a = t_left
+      let t_b = t_right
+      if t_a < power_start
+        let t_a = power_start
+      end
+      if t_b > power_stop
+        let t_b = power_stop
+      end
+      let i_left = supply_i[power_k-1]
+      let i_right = supply_i[power_k]
+      let i_a = i_left + (i_right-i_left)*(t_a-t_left)/(t_right-t_left)
+      let i_b = i_left + (i_right-i_left)*(t_b-t_left)/(t_right-t_left)
+      let supply_charge = supply_charge + (i_a+i_b)*(t_b-t_a)/2
+    end
+  end
+  let power_k = power_k+1
+end
+let average_power_w = -supply_charge*1.8/(power_stop-power_start)
+let power_mw = average_power_w*1000
+set numdgt=15
+print average_power_w power_mw
+.endc
+.end

@@ -1,0 +1,129 @@
+magic
+tech scmos
+timestamp 1794122000
+<< nwell >>
+rect 0 44 96 108
+<< psubstratepcontact >>
+rect 6 2 10 6
+rect 26 2 30 6
+rect 46 2 50 6
+rect 66 2 70 6
+rect 86 2 90 6
+<< psubstratepdiff >>
+rect 4 2 92 6
+<< nsubstratencontact >>
+rect 6 100 10 104
+rect 26 100 30 104
+rect 46 100 50 104
+rect 66 100 70 104
+rect 86 100 90 104
+<< nsubstratendiff >>
+rect 4 100 92 104
+<< metal1 >>
+rect 0 0 96 8
+rect 0 98 96 106
+rect 18 14 22 34
+rect 46 14 50 34
+rect 74 14 78 34
+rect 18 50 22 90
+rect 46 50 50 90
+rect 74 50 78 90
+rect 26 41 30 45
+rect 64 41 68 45
+rect 36 36 40 40
+rect 36 45 40 49
+rect 54 36 58 40
+rect 54 45 58 49
+rect 18 0 22 18
+rect 74 0 78 18
+rect 18 86 22 106
+rect 74 86 78 106
+rect 46 14 50 90
+rect 54 15 58 40
+rect 36 45 40 71
+rect 36 24 40 40
+rect 54 45 58 61
+rect 26 41 30 82
+rect 64 41 68 82
+<< pdcontact >>
+rect 18 50 22 54
+rect 18 86 22 90
+rect 46 50 50 54
+rect 46 86 50 90
+rect 74 50 78 54
+rect 74 86 78 90
+<< pdiffusion >>
+rect 18 50 78 90
+<< ndcontact >>
+rect 18 14 22 18
+rect 18 30 22 34
+rect 46 14 50 18
+rect 46 30 50 34
+rect 74 14 78 18
+rect 74 30 78 34
+<< ndiffusion >>
+rect 18 14 78 34
+<< polysilicon >>
+rect 27 11 29 37
+rect 37 11 39 37
+rect 55 11 57 37
+rect 65 11 67 37
+rect 27 47 29 93
+rect 37 47 39 93
+rect 55 47 57 93
+rect 65 47 67 93
+rect 27 11 29 93
+rect 26 41 30 45
+rect 65 11 67 93
+rect 64 41 68 45
+rect 37 11 39 40
+rect 36 36 40 40
+rect 37 45 39 93
+rect 36 45 40 49
+rect 55 11 57 40
+rect 54 36 58 40
+rect 55 45 57 93
+rect 54 45 58 49
+<< polycontact >>
+rect 26 41 30 45
+rect 64 41 68 45
+rect 36 36 40 40
+rect 36 45 40 49
+rect 54 36 58 40
+rect 54 45 58 49
+<< metal2 >>
+rect 8 15 59 20
+rect 8 0 13 71
+rect 8 66 41 71
+rect 36 24 87 29
+rect 82 24 87 108
+rect 54 56 87 61
+rect 26 77 31 108
+rect 64 77 69 108
+rect 8 0 13 20
+rect 82 56 87 108
+rect 46 77 51 108
+<< m2contact >>
+rect 54 15 59 20
+rect 36 66 41 71
+rect 36 24 41 29
+rect 54 56 59 61
+rect 26 77 31 82
+rect 64 77 69 82
+rect 46 77 51 82
+<< labels >>
+rlabel metal1 2 100 6 104 1 vdd
+port 1 n
+rlabel metal1 2 2 6 6 1 vss
+port 2 n
+rlabel metal2 26 103 31 108 1 d0
+port 3 n default input
+rlabel metal2 64 103 69 108 1 d1
+port 4 n default input
+rlabel metal2 8 0 13 5 1 sel
+port 5 n default input
+rlabel metal2 82 103 87 108 1 sel_b
+port 6 n default input
+rlabel metal2 46 103 51 108 1 y
+port 7 n default output
+<< end >>

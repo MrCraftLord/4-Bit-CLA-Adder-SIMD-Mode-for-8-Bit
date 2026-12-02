@@ -1,0 +1,113 @@
+magic
+tech scmos
+timestamp 1794122000
+<< nwell >>
+rect 0 44 84 108
+<< psubstratepcontact >>
+rect 6 2 10 6
+rect 26 2 30 6
+rect 46 2 50 6
+rect 66 2 70 6
+rect 74 2 78 6
+<< psubstratepdiff >>
+rect 4 2 80 6
+<< nsubstratencontact >>
+rect 6 100 10 104
+rect 26 100 30 104
+rect 46 100 50 104
+rect 66 100 70 104
+rect 74 100 78 104
+<< nsubstratendiff >>
+rect 4 100 80 104
+<< metal1 >>
+rect 0 0 84 8
+rect 0 98 84 106
+rect 8 14 12 26
+rect 24 14 28 26
+rect 40 14 44 26
+rect 56 14 60 26
+rect 72 14 76 26
+rect 8 50 12 90
+rect 40 50 44 90
+rect 72 50 76 90
+rect 16 41 20 45
+rect 48 41 52 45
+rect 64 41 68 45
+rect 8 0 12 18
+rect 40 0 44 18
+rect 72 0 76 18
+rect 8 86 12 106
+rect 72 86 76 106
+rect 16 41 20 60
+rect 64 41 68 60
+rect 24 22 28 34
+rect 56 22 60 34
+rect 24 30 60 34
+rect 40 30 45 41
+rect 40 30 44 54
+rect 48 41 52 71
+<< pdcontact >>
+rect 8 50 12 54
+rect 8 86 12 90
+rect 40 50 44 54
+rect 40 86 44 90
+rect 72 50 76 54
+rect 72 86 76 90
+<< pdiffusion >>
+rect 8 50 76 90
+<< ndcontact >>
+rect 8 14 12 18
+rect 8 22 12 26
+rect 24 14 28 18
+rect 24 22 28 26
+rect 40 14 44 18
+rect 40 22 44 26
+rect 56 14 60 18
+rect 56 22 60 26
+rect 72 14 76 18
+rect 72 22 76 26
+<< ndiffusion >>
+rect 8 14 76 26
+<< polysilicon >>
+rect 17 11 19 29
+rect 33 11 35 29
+rect 49 11 51 29
+rect 65 11 67 29
+rect 17 47 19 93
+rect 33 47 35 93
+rect 49 47 51 93
+rect 65 47 67 93
+rect 17 11 19 93
+rect 16 41 20 45
+rect 33 11 35 93
+rect 49 11 51 93
+rect 48 41 52 45
+rect 65 11 67 93
+rect 64 41 68 45
+rect 33 41 51 43
+<< polycontact >>
+rect 16 41 20 45
+rect 48 41 52 45
+rect 64 41 68 45
+<< metal2 >>
+rect 16 55 69 60
+rect 16 55 21 108
+rect 48 66 53 108
+rect 40 0 45 41
+<< m2contact >>
+rect 16 55 21 60
+rect 64 55 69 60
+rect 48 66 53 71
+rect 40 36 45 41
+<< labels >>
+rlabel metal1 2 100 6 104 1 vdd
+port 1 n
+rlabel metal1 2 2 6 6 1 vss
+port 2 n
+rlabel metal2 16 103 21 108 1 a
+port 3 n default input
+rlabel metal2 48 103 53 108 1 b
+port 4 n default input
+rlabel metal2 40 0 45 5 1 y
+port 5 n default output
+<< end >>

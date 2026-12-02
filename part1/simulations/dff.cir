@@ -1,0 +1,26 @@
+DFF timing
+.include "../../technology/TSMC_180nm.txt"
+.include "../layout/cells.sp"
+.temp 27
+.options reltol=.001
+VVDD vdd 0 1.8
+.subckt INV_LOAD a y vdd vss
+MP y a vdd vdd CMOSP W=1.8u L=.18u
+MN y a vss vss CMOSN W=.9u L=.18u
+.ends INV_LOAD
+
+VCLK clk 0 PWL(0 0 .995n 0 1.005n 1.8 1.995n 1.8 2.005n 0 4.995n 0 5.005n 1.8 6.995n 1.8 7.005n 0)
+VD d 0 PWL(0 0.0 3.99n 0.0 4.01n 1.8)
+XDUT d clk q vdd 0 dff_output
+XL0 q load0 vdd 0 INV_LOAD
+.save v(clk) v(d) v(q)
+.options measdgt=15
+.control
+set noaskquit
+set numdgt=15
+set curplottitle= Shreyaas-Sarkar-2025112020-Q4-Part-I
+tran 2p 9n
+plot v(clk) v(d) v(q) xlimit 4.9n 5.7n
+meas tran t_cq_rise trig v(clk) val=.9 rise=2 targ v(q) val=.9 rise=1
+.endc
+.end

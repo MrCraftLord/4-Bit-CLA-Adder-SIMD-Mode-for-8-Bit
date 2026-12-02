@@ -1,0 +1,109 @@
+magic
+tech scmos
+timestamp 1794122000
+<< nwell >>
+rect 0 44 78 108
+<< psubstratepcontact >>
+rect 6 2 10 6
+rect 26 2 30 6
+rect 46 2 50 6
+rect 66 2 70 6
+<< psubstratepdiff >>
+rect 4 2 74 6
+<< nsubstratencontact >>
+rect 6 100 10 104
+rect 26 100 30 104
+rect 46 100 50 104
+rect 66 100 70 104
+<< nsubstratendiff >>
+rect 4 100 74 104
+<< metal1 >>
+rect 0 0 78 8
+rect 0 98 78 106
+rect 18 14 22 38
+rect 38 14 42 38
+rect 58 14 62 38
+rect 18 50 22 86
+rect 38 50 42 86
+rect 58 50 62 86
+rect 18 14 22 86
+rect 38 14 42 86
+rect 58 14 62 86
+rect 27 39 31 43
+rect 27 89 31 93
+rect 47 39 51 43
+rect 47 89 51 93
+rect 27 39 31 60
+rect 47 55 51 93
+rect 27 73 31 93
+rect 47 29 51 43
+<< pdcontact >>
+rect 18 50 22 54
+rect 18 82 22 86
+rect 38 50 42 54
+rect 38 82 42 86
+rect 58 50 62 54
+rect 58 82 62 86
+<< pdiffusion >>
+rect 18 50 62 86
+<< ndcontact >>
+rect 18 14 22 18
+rect 18 34 22 38
+rect 38 14 42 18
+rect 38 34 42 38
+rect 58 14 62 18
+rect 58 34 62 38
+<< ndiffusion >>
+rect 18 14 62 38
+<< polysilicon >>
+rect 28 11 30 41
+rect 48 11 50 41
+rect 28 47 30 89
+rect 48 47 50 89
+rect 28 11 30 43
+rect 27 39 31 43
+rect 28 47 30 93
+rect 27 89 31 93
+rect 48 11 50 43
+rect 47 39 51 43
+rect 48 47 50 93
+rect 47 89 51 93
+<< polycontact >>
+rect 27 39 31 43
+rect 27 89 31 93
+rect 47 39 51 43
+rect 47 89 51 93
+<< metal2 >>
+rect 27 55 52 60
+rect 27 73 70 78
+rect 65 29 70 108
+rect 47 29 70 34
+rect 18 55 23 108
+rect 38 0 43 25
+rect 58 0 63 25
+rect 27 0 32 60
+rect 65 73 70 108
+<< m2contact >>
+rect 27 55 32 60
+rect 47 55 52 60
+rect 27 73 32 78
+rect 47 29 52 34
+rect 18 55 23 60
+rect 38 20 43 25
+rect 58 20 63 25
+<< labels >>
+rlabel metal1 2 100 6 104 1 vdd
+port 1 n
+rlabel metal1 2 2 6 6 1 vss
+port 2 n
+rlabel metal2 18 103 23 108 1 pb
+port 5 n default input
+rlabel metal2 38 0 43 5 1 s
+port 3 n default output
+rlabel metal2 58 0 63 5 1 p
+port 4 n default input
+rlabel metal2 27 0 32 5 1 c
+port 6 n default input
+rlabel metal2 65 103 70 108 1 c_b
+port 7 n default input
+<< end >>

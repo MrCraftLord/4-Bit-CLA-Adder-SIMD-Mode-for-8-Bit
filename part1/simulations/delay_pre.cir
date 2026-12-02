@@ -1,0 +1,46 @@
+Four-bit pre-layout delay
+.include "../../technology/TSMC_180nm.txt"
+.include "../design/cla4_logic.sp"
+.temp 27
+.options reltol=.001
+VVDD vdd 0 1.8
+.subckt INV_LOAD a y vdd vss
+MP y a vdd vdd CMOSP W=1.8u L=.18u
+MN y a vss vss CMOSN W=.9u L=.18u
+.ends INV_LOAD
+
+V_a0 a0 0 1.8
+V_b0 b0 0 0
+V_a1 a1 0 1.8
+V_b1 b1 0 0
+V_a2 a2 0 1.8
+V_b2 b2 0 0
+V_a3 a3 0 1.8
+V_b3 b3 0 0
+VC0 c0 0 PULSE(0 1.8 5n 20p 20p 4.98n 10n)
+XDUT a0 b0 a1 b1 a2 b2 a3 b3 c0 s0 s1 s2 s3 c4 vdd 0 cla4_logic
+XL0 s0 load0 vdd 0 INV_LOAD
+XL1 s1 load1 vdd 0 INV_LOAD
+XL2 s2 load2 vdd 0 INV_LOAD
+XL3 s3 load3 vdd 0 INV_LOAD
+XL4 c4 load4 vdd 0 INV_LOAD
+.save v(c0) v(c4) v(s0) v(s1) v(s2) v(s3)
+.options measdgt=15
+.control
+set noaskquit
+set numdgt=15
+set curplottitle= Shreyaas-Sarkar-2025112020-Q8-Part-I
+tran 2p 30n
+plot v(c0) v(s0) v(s1) v(s2) v(s3) v(c4) xlimit 19.9n 20.8n
+meas tran delay_s0_fall trig v(c0) val=.9 rise=2 targ v(s0) val=.9 fall=2
+meas tran delay_s0_rise trig v(c0) val=.9 fall=2 targ v(s0) val=.9 rise=2
+meas tran delay_s1_fall trig v(c0) val=.9 rise=2 targ v(s1) val=.9 fall=2
+meas tran delay_s1_rise trig v(c0) val=.9 fall=2 targ v(s1) val=.9 rise=2
+meas tran delay_s2_fall trig v(c0) val=.9 rise=2 targ v(s2) val=.9 fall=2
+meas tran delay_s2_rise trig v(c0) val=.9 fall=2 targ v(s2) val=.9 rise=2
+meas tran delay_s3_fall trig v(c0) val=.9 rise=2 targ v(s3) val=.9 fall=2
+meas tran delay_s3_rise trig v(c0) val=.9 fall=2 targ v(s3) val=.9 rise=2
+meas tran delay_c4_rise trig v(c0) val=.9 rise=2 targ v(c4) val=.9 rise=2
+meas tran delay_c4_fall trig v(c0) val=.9 fall=2 targ v(c4) val=.9 fall=2
+.endc
+.end
